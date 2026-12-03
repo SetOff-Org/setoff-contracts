@@ -17,6 +17,12 @@ ignore = [
   # wasm32v1-none -i crypto-bigint` shows the deployed WASM does not contain
   # it, and soroban-sdk 29 still uses 0.5. Remove once soroban moves to 0.7.
   { id = "RUSTSEC-2026-0387", reason = "test host only (elliptic-curve 0.13), absent from the contract; no 0.5.x fix exists" },
+  # curve25519-dalek 4.1.3: AVX-512 backend bug, fixed in 5.1.0. Reached only
+  # through soroban-env-host -> ed25519-dalek 2 (requires ^4.1.3), the native
+  # test host; `cargo tree -e normal --target wasm32v1-none -i curve25519-dalek`
+  # is empty, so the contract does not contain it. In 4.x the AVX-512 backend is
+  # nightly-only and CI builds on stable. Remove when soroban moves to dalek 5.
+  { id = "RUSTSEC-2026-0620", reason = "test host only via ed25519-dalek 2; absent from the contract; AVX-512 backend nightly-only in 4.x" },
 ]
 
 [licenses]
